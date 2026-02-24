@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ru.chernovaf</groupId>
+    <artifactId>one-nio-benchmark</artifactId>
+    <version>1.0</version>
+
+    <properties>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <compiler.plugin.version>3.14.0</compiler.plugin.version>
+        <source.plugin.version>3.3.1</source.plugin.version>
+        <shade.plugin.verion>2.2</shade.plugin.verion>
+        <exec.plugin.version>1.5.0</exec.plugin.version>
+
+        <!-- Java Microbenchmark Harness (JMH) version -->
+        <jmh.version>1.37</jmh.version>
+        <jmh.uberjar.name>benchmarks</jmh.uberjar.name>
+
+        <!-- JMH run options -->
+        <jmh.benchmarks.regexp>.*</jmh.benchmarks.regexp>
+        <jmh.need.fork>true</jmh.need.fork>
+        <jmh.thread.count>1</jmh.thread.count>
+        <jmh.warmup.time.seconds>1</jmh.warmup.time.seconds>
+        <jmh.measurement.time.seconds>1</jmh.measurement.time.seconds>
+        <jmh.should.fail.on.error>true</jmh.should.fail.on.error>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${compiler.plugin.version}</version>
+                <configuration>
+                    <release>21</release>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>${source.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>${shade.plugin.verion}</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <finalName>${jmh.uberjar.name}</finalName>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>ru.chernovaf.one.nio.benchmark.CliBenchmarksRunner</mainClass>
+                                </transformer>
+                                <!-- Объединяем файлы META-INF/BenchmarkList из ufs-session-benchmarks и ufs-research-app-core -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                    <resource>META-INF/BenchmarkList</resource>
+                                </transformer>
+                            </transformers>
+                            <filters>
+                                <filter>
+                                    <!-- Shading signed JARs will fail without this.
+                                         http://stackoverflow.com/questions/999489/invalid-signature-file-when-attempting-to-run-a-jar -->
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>${exec.plugin.version}</version>
+                <configuration>
+                    <mainClass>ru.chernovaf.one.nio.benchmark.CliBenchmarksRunner</mainClass>
+                    <arguments>jmh.benchmarks.regexp=${jmh.benchmarks.regexp},jmh.need.fork=${jmh.need.fork},jmh.thread.count=${jmh.thread.count},jmh.warmup.time.seconds=${jmh.warmup.time.seconds},jmh.measurement.time.seconds=${jmh.measurement.time.seconds},ide.project.dir=${project.basedir},jmh.should.fail.on.error=${jmh.should.fail.on.error}</arguments>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <dependencies>
+
+        <!-- COMPILE -->
+
+
+        <!-- One Nio -->
+        <!-- В оригинале использовалась версия 1.0.2, но она несовместима с Kryo по транзатной зависимости на Asm -->
+        <dependency>
+            <groupId>ru.odnoklassniki</groupId>
+            <artifactId>one-nio</artifactId>
+            <version>2.1.0-sbt</version>  <!-- версия 2.1.0-sbt ещё не содержит оптимизации в DataStream -->
+        </dependency>
+
+        <dependency>
+            <groupId>org.openjdk.jmh</groupId>
+            <artifactId>jmh-core</artifactId>
+            <version>${jmh.version}</version>
+        </dependency>
+
+        <!-- PROVIDED -->
+
+        <dependency>
+            <groupId>org.openjdk.jmh</groupId>
+            <artifactId>jmh-generator-annprocess</artifactId>
+            <version>${jmh.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+    </dependencies>
+
+</project>
