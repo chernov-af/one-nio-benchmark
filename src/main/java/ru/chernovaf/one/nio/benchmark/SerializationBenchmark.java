@@ -49,15 +49,25 @@ public class SerializationBenchmark {
             list = createList( size );
             pojo = createPoJo( "PoJo", size );
             pojoCustomized = createPoJo( "PoJoCustomized", size );
+            // ~ после 145 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3073 байта
             listSerializedByGenerated = OneNioSerializerOld.serialize( list, false, true );
+            // ~ после 115 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3168 байтов
             listSerializedForPersistByGenerated = OneNioSerializerOld.serializeForPersist( list, false, true );
+            // ~ после 140 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3086 байтов
             listSerializedByCustomized = OneNioSerializerOld.serialize( list, true, true );
+            // ~ после 35 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3401 байт
             listSerializedForPersistByCustomized = OneNioSerializerOld.serializeForPersist( list, true, true );
+            // ~ после 85 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 5074 байта
             listSerializedByStandard = StandardSerializer.serialize( ( Serializable )list );
+            // ~ после 180 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3067 байтов
             poJoSerializedByGenerated = OneNioSerializerOld.serialize( pojo, true, true );
+            // ~ после 12 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 36011 байтов
             poJoSerializedForPersistByGenerated = OneNioSerializerOld.serializeForPersist( pojo, true, true );
+            // ~ после 150 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3069 байтов
             poJoSerializedByCustomized = OneNioSerializerOld.serialize( pojoCustomized, true, true );
+            // ~ после 7 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 36191 байта
             poJoSerializedForPersistByCustomized = OneNioSerializerOld.serializeForPersist( pojoCustomized, true, true );
+            // ~ после 20 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 21003 байтов
             poJoSerializedByStandard = StandardSerializer.serialize( ( Serializable )pojoCustomized );
         }
 

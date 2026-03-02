@@ -5,12 +5,12 @@ import java.io.*;
 public class PoJoCustomized0 implements Serializable {
 
     @Serial
-    private void writeObject( ObjectOutputStream ignored ) throws IOException {
-        // do nothing
+    private void writeObject( ObjectOutputStream out ) throws IOException {
+        out.defaultWriteObject();
     }
 
     @Serial
-    private void readObject( ObjectInputStream ignored ) throws IOException, ClassNotFoundException {
-        // do nothing
+    private void readObject( ObjectInputStream in ) throws IOException, ClassNotFoundException {
+        in.defaultReadObject();
     }
 }
