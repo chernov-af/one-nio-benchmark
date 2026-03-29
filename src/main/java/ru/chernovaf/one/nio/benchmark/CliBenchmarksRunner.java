@@ -184,7 +184,7 @@ public class CliBenchmarksRunner {
                         .warmupTime( TimeValue.seconds( params.warmupTimeSeconds ) )
                         .warmupIterations( 1 )
                         .measurementTime( TimeValue.seconds( params.measurementTimeSeconds ) )
-                        .measurementIterations( 1 )  // min 3 итерации нужно для расчёта стандартного отклонения
+                        .measurementIterations( 3 )  // min 3 итерации нужно для расчёта стандартного отклонения
                         .timeUnit( TimeUnit.MICROSECONDS )
                         .mode( Mode.AverageTime )
                         .shouldFailOnError( params.shouldFailOnError )
