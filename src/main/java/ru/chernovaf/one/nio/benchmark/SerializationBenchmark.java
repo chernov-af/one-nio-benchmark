@@ -50,23 +50,23 @@ public class SerializationBenchmark {
             pojo = createPoJo( "PoJo", size );
             pojoCustomized = createPoJo( "PoJoCustomized", size );
             // ~ после 145 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3073 байта
-            listSerializedByGenerated = OneNioSerializerOld.serialize( list, false, true );
+            listSerializedByGenerated = OneNioSerializer.serialize( list, false, true );
             // ~ после 115 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3168 байтов
-            listSerializedForPersistByGenerated = OneNioSerializerOld.serializeForPersist( list, false, true );
+            listSerializedForPersistByGenerated = OneNioSerializer.serializeForPersist( list, false, true );
             // ~ после 140 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3086 байтов
-            listSerializedByCustomized = OneNioSerializerOld.serialize( list, true, true );
+            listSerializedByCustomized = OneNioSerializer.serialize( list, true, true );
             // ~ после 35 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3401 байт
-            listSerializedForPersistByCustomized = OneNioSerializerOld.serializeForPersist( list, true, true );
+            listSerializedForPersistByCustomized = OneNioSerializer.serializeForPersist( list, true, true );
             // ~ после 85 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 5074 байта
             listSerializedByStandard = StandardSerializer.serialize( ( Serializable )list );
             // ~ после 180 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3067 байтов
-            poJoSerializedByGenerated = OneNioSerializerOld.serialize( pojo, true, true );
+            poJoSerializedByGenerated = OneNioSerializer.serialize( pojo, true, true );
             // ~ после 12 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 36011 байтов
-            poJoSerializedForPersistByGenerated = OneNioSerializerOld.serializeForPersist( pojo, true, true );
+            poJoSerializedForPersistByGenerated = OneNioSerializer.serializeForPersist( pojo, true, true );
             // ~ после 150 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 3069 байтов
-            poJoSerializedByCustomized = OneNioSerializerOld.serialize( pojoCustomized, true, true );
+            poJoSerializedByCustomized = OneNioSerializer.serialize( pojoCustomized, true, true );
             // ~ после 7 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 36191 байта
-            poJoSerializedForPersistByCustomized = OneNioSerializerOld.serializeForPersist( pojoCustomized, true, true );
+            poJoSerializedForPersistByCustomized = OneNioSerializer.serializeForPersist( pojoCustomized, true, true );
             // ~ после 20 элементов размер переваливает за 500 байтов, а на 1000 элементов достигает 21003 байтов
             poJoSerializedByStandard = StandardSerializer.serialize( ( Serializable )pojoCustomized );
         }
@@ -110,42 +110,42 @@ public class SerializationBenchmark {
 
     @Benchmark
     public byte[] listSerializationByGenerated( Parameters parameters ) throws IOException {
-        return OneNioSerializerOld.serialize( parameters.list, false, true );
+        return OneNioSerializer.serialize( parameters.list, false, true );
     }
 
     @Benchmark
     public List<String> listDeserializationByGenerated( Parameters parameters ) throws IOException, ClassNotFoundException {
-        return OneNioSerializerOld.deserialize( parameters.listSerializedByGenerated );
+        return OneNioSerializer.deserialize( parameters.listSerializedByGenerated );
     }
 
     @Benchmark
     public byte[] listSerializationForPersistByGenerated( Parameters parameters ) throws IOException {
-        return OneNioSerializerOld.serializeForPersist( parameters.list, false, true );
+        return OneNioSerializer.serializeForPersist( parameters.list, false, true );
     }
 
     @Benchmark
     public List<String> listDeserializationForPersistByGenerated( Parameters parameters ) throws IOException, ClassNotFoundException {
-        return OneNioSerializerOld.deserialize( parameters.listSerializedForPersistByGenerated );
+        return OneNioSerializer.deserialize( parameters.listSerializedForPersistByGenerated );
     }
 
     @Benchmark
     public byte[] listSerializationByCustomized( Parameters parameters ) throws IOException {
-        return OneNioSerializerOld.serialize( parameters.list, true, true );
+        return OneNioSerializer.serialize( parameters.list, true, true );
     }
 
     @Benchmark
     public List<String> listDeserializationByCustomized( Parameters parameters ) throws IOException, ClassNotFoundException {
-        return OneNioSerializerOld.deserialize( parameters.listSerializedByCustomized );
+        return OneNioSerializer.deserialize( parameters.listSerializedByCustomized );
     }
 
     @Benchmark
     public byte[] listSerializationForPersistByCustomized( Parameters parameters ) throws IOException {
-        return OneNioSerializerOld.serializeForPersist( parameters.list, true, true );
+        return OneNioSerializer.serializeForPersist( parameters.list, true, true );
     }
 
     @Benchmark
     public List<String> listDeserializationForPersistByCustomized( Parameters parameters ) throws IOException, ClassNotFoundException {
-        return OneNioSerializerOld.deserialize( parameters.listSerializedForPersistByCustomized );
+        return OneNioSerializer.deserialize( parameters.listSerializedForPersistByCustomized );
     }
 
     @Benchmark
@@ -160,42 +160,42 @@ public class SerializationBenchmark {
 
     @Benchmark
     public byte[] poJoSerializationByGenerated( Parameters parameters ) throws IOException {
-        return OneNioSerializerOld.serialize( parameters.pojo, true, true );
+        return OneNioSerializer.serialize( parameters.pojo, true, true );
     }
 
     @Benchmark
     public Object poJoDeserializationByGenerated( Parameters parameters ) throws IOException, ClassNotFoundException {
-        return OneNioSerializerOld.deserialize( parameters.poJoSerializedByGenerated );
+        return OneNioSerializer.deserialize( parameters.poJoSerializedByGenerated );
     }
 
     @Benchmark
     public byte[] poJoSerializationForPersistByGenerated( Parameters parameters ) throws IOException {
-        return OneNioSerializerOld.serializeForPersist( parameters.pojo, true, true );
+        return OneNioSerializer.serializeForPersist( parameters.pojo, true, true );
     }
 
     @Benchmark
     public Object poJoDeserializationForPersistByGenerated( Parameters parameters ) throws IOException, ClassNotFoundException {
-        return OneNioSerializerOld.deserialize( parameters.poJoSerializedForPersistByGenerated );
+        return OneNioSerializer.deserialize( parameters.poJoSerializedForPersistByGenerated );
     }
 
     @Benchmark
     public byte[] poJoSerializationByCustomized( Parameters parameters ) throws IOException {
-        return OneNioSerializerOld.serialize( parameters.pojoCustomized, true, true );
+        return OneNioSerializer.serialize( parameters.pojoCustomized, true, true );
     }
 
     @Benchmark
     public Object poJoDeserializationByCustomized( Parameters parameters ) throws IOException, ClassNotFoundException {
-        return OneNioSerializerOld.deserialize( parameters.poJoSerializedByCustomized );
+        return OneNioSerializer.deserialize( parameters.poJoSerializedByCustomized );
     }
 
     @Benchmark
     public byte[] poJoSerializationForPersistByCustomized( Parameters parameters ) throws IOException {
-        return OneNioSerializerOld.serializeForPersist( parameters.pojoCustomized, true, true );
+        return OneNioSerializer.serializeForPersist( parameters.pojoCustomized, true, true );
     }
 
     @Benchmark
     public Object poJoDeserializationForPersistByCustomized( Parameters parameters ) throws IOException, ClassNotFoundException {
-        return OneNioSerializerOld.deserialize( parameters.poJoSerializedForPersistByCustomized );
+        return OneNioSerializer.deserialize( parameters.poJoSerializedForPersistByCustomized );
     }
 
     @Benchmark
